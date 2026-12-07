@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drum machine – partition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Drum machine – partition</h1>
+  <div class="bar">
+    <button id="play" class="primary">▶ Lecture</button>
+    <span id="status">Prêt</span>
+    <label>BPM <input id="bpm" type="range" min="40" max="220" value="110"><b id="bpmv">110</b></label>
+    <label>Mesure <select id="beats"><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="6">6/4</option></select></label>
+    <label><input id="count" type="checkbox" checked> Décompte</label>
+  </div>
+  <div class="bar">
+    <button id="addM">+ Mesure</button>
+    <button id="dupM">Dupliquer</button>
+    <button id="delM">− Mesure</button>
+    <button id="clear">Effacer</button>
+  </div>
+  <div class="wrap" id="wrap"><canvas id="roll"></canvas></div>
+  <p class="hint">Clic ou glisser pour placer des notes. Au-dessus de chaque mesure : « |: » pose une reprise de début, « :| » une reprise de fin (clic pour passer de ×2 à ×3, ×4, puis retirer). Le décompte joue un clic par temps au tempo choisi.</p>
+</main>
+<!-- Scripts classiques, chargés dans cet ordre (ils partagent les mêmes variables globales).
+     Fonctionne en ouvrant simplement index.html, sans serveur. -->
+<script src="js/model.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scheduler.js"></script>
+<script src="js/rhythm.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // scheduler.js — lecture
 // Planifie les notes à l'avance (look-ahead) : décompte, puis lecture des mesures dans l'ordre des reprises. Expose start() et stop().
 
-let nextTime = 0, order = [0], pos = 0, step = 0, countIdx = 0, countTotal = 0, timer = null, playing = false, cur = null;
+let nextTime = 0, order = [0], pos = 0, step = 0, countIdx = 0, countTotal = 0, timer = null, stopTimer = null, playing = false, cur = null;
 const queue = [];
 function schedule() {
   while (nextTime < ctx.currentTime + 0.1) {
@@ -11,22 +11,29 @@ function schedule() {
       nextTime += 60 / bpm; countIdx++; continue;
     }
     const mi = order[pos], m = measures[mi];
-    if (!m) { pos = 0; order = expand(); continue; }
+    if (!m) { stop(); return; }
     LANES.forEach((l, i) => { if (m.grid[i][step]) VOICES[l.kind](nextTime); });
     queue.push({ m: mi, step, time: nextTime });
     nextTime += 60 / bpm / 4;
-    if (++step >= steps()) { step = 0; if (++pos >= order.length) { pos = 0; order = expand(); } }
+    if (++step >= steps()) {
+      step = 0;
+      if (++pos >= order.length) {
+        clearInterval(timer);
+        stopTimer = setTimeout(stop, Math.max(0, (nextTime - ctx.currentTime) * 1000));
+        return;
+      }
+    }
   }
 }
 function start() {
   initAudio(); ctx.resume();
+  clearTimeout(stopTimer);
   order = expand(); pos = 0; step = 0; cur = null; queue.length = 0;
   countTotal = countEl.checked ? beats : 0; countIdx = 0;
   nextTime = ctx.currentTime + 0.1;
   timer = setInterval(schedule, 25); playing = true; playBtn.textContent = "■ Stop";
 }
 function stop() {
-  clearInterval(timer); playing = false; cur = null; queue.length = 0;
+  clearInterval(timer); clearTimeout(stopTimer); playing = false; cur = null; queue.length = 0;
   playBtn.textContent = "▶ Lecture"; statusEl.textContent = "Prêt"; draw();
 }
-

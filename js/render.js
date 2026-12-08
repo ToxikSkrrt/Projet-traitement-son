@@ -57,10 +57,12 @@ function draw() {
     const x0 = LABEL_W + k * M, x1 = x0 + M;
     g.fillStyle = ink;
     if (m.repStart) barline(x0, "start"); else g.fillRect(x0, HEAD_H, 1.5, H - HEAD_H);
-    if (m.repEnd > 1) barline(x1, "end"); else if (k === measures.length - 1) { g.fillRect(x1 - 4, HEAD_H, 1, H - HEAD_H); g.fillRect(x1 - 2, HEAD_H, 3, H - HEAD_H); } else g.fillRect(x1 - 1, HEAD_H, 1.5, H - HEAD_H);
+    if (m.repEnd >= 1) barline(x1, "end"); else if (k === measures.length - 1) { g.fillRect(x1 - 4, HEAD_H, 1, H - HEAD_H); g.fillRect(x1 - 2, HEAD_H, 3, H - HEAD_H); } else g.fillRect(x1 - 1, HEAD_H, 1.5, H - HEAD_H);
     g.fillStyle = muted; g.textAlign = "center"; g.fillText(String(k + 1), x0 + M / 2, TOP_H / 2);
     chip(x0 + 6, "|:", m.repStart, acc, line, panel); // reprise de début
-    chip(x1 - 6 - 46, m.repEnd > 1 ? ":| ×" + m.repEnd : ":|", m.repEnd > 1, acc, line, panel, 46);
+    const lbl = m.repEnd >= 1 ? ":| ×" + m.repEnd : ":|";
+    const cw = Math.max(46, lbl.length * 7 + 12);
+    chip(x1 - 6 - cw, lbl, m.repEnd >= 1, acc, line, panel, cw);
     rhythm(x0, acc, ink, muted, m);
   });
   // tête de lecture

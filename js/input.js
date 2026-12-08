@@ -24,11 +24,21 @@ function paint(e) {
   }
 }
 canvas.addEventListener("pointerdown", e => {
+  if (e.button !== 0) return;
   const c = hit(e); if (!c) return;
   if (c.head) {
     const m = measures[c.k];
-    if (c.left) m.repStart = !m.repStart;
-    else m.repEnd = m.repEnd === 0 ? 2 : m.repEnd >= 4 ? 0 : m.repEnd + 1;
+    if (c.left) {
+      m.repStart = !m.repStart;
+    } else {
+      const saisie = prompt(
+        "Nombre de répétitions (0 pour retirer) :",
+        m.repEnd >= 1 ? m.repEnd : 1
+      );
+      if (saisie === null) return;
+      const n = parseInt(saisie, 10);
+      if (!isNaN(n)) m.repEnd = n >= 1 ? n : 0;
+    }
     draw(); return;
   }
   canvas.setPointerCapture(e.pointerId); paintValue = null; paint(e);

@@ -17,7 +17,7 @@ for (let s = 0; s < 16; s += 2) measures[0].grid[2][s] = true;
 [4, 12, 14, 15].forEach(s => measures[1].grid[4][s] = true);
 [8, 12].forEach(s => measures[1].grid[3][s] = true);
 for (let s = 0; s < 16; s += 2) measures[1].grid[2][s] = true;
-measures[0].repStart = true; measures[1].repEnd = 2;
+measures[0].repStart = true; measures[1].repEnd = 1;
 
 // Déroule les reprises : renvoie l'ordre de lecture des mesures
 function expand() {
@@ -26,9 +26,8 @@ function expand() {
     if (measures[i].repStart) start = i;
     o.push(i);
     const e = measures[i].repEnd;
-    if (e > 1) { passes[i] = (passes[i] || 0) + 1; if (passes[i] < e) { i = start; continue; } passes[i] = 0; }
+    if (e >= 1) { passes[i] = (passes[i] || 0) + 1; if (passes[i] <= e) { i = start; continue; } passes[i] = 0; }
     i++;
   }
   return o.length ? o : [0];
 }
-

@@ -1,25 +1,33 @@
 // audio.js — sons
 // Synthèse de la batterie (VOICES) et clic du décompte, avec la Web Audio API.
 
-let ctx, noiseBuf;
+let ctx, noiseBuf, masterGain, volume = 0.5;
 function initAudio() {
   if (ctx) return;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = ctx.createGain();
+  masterGain.gain.value = volume;
+  masterGain.connect(ctx.destination);
+
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function setVolume(v) {
+  volume = v;
+  if (masterGain) masterGain.gain.setValueAtTime(volume, ctx.currentTime);
 }
 function noise(t, dur, freq, vol) {
   const src = ctx.createBufferSource(); src.buffer = noiseBuf;
   const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = freq;
   const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  src.connect(f).connect(g).connect(ctx.destination); src.start(t); src.stop(t + dur);
+  src.connect(f).connect(g).connect(masterGain); src.start(t); src.stop(t + dur);
 }
 function osc(t, f0, f1, dur, vol, type = "sine") {
   const o = ctx.createOscillator(); o.type = type;
   o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
   const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur);
+  o.connect(g).connect(masterGain); o.start(t); o.stop(t + dur);
 }
 const VOICES = {
   kick: t => osc(t, 150, 45, 0.35, 1),

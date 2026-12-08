@@ -3,6 +3,11 @@
 
 playBtn.onclick = () => playing ? stop() : start();
 document.getElementById("bpm").oninput = e => { bpm = +e.target.value; document.getElementById("bpmv").textContent = bpm; };
+document.getElementById("vol").oninput = e => {
+  const v = +e.target.value;
+  document.getElementById("volv").textContent = v + "%";
+  setVolume(v / 100);
+};
 document.getElementById("beats").onchange = e => {
   if (playing) stop();
   beats = +e.target.value;

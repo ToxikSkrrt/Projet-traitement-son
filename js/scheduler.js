@@ -28,6 +28,7 @@ function schedule() {
 function start() {
   initAudio(); ctx.resume();
   clearTimeout(stopTimer);
+  normalizeRepeats(); draw();
   order = expand(); pos = 0; step = 0; cur = null; queue.length = 0;
   countTotal = countEl.checked ? beats : 0; countIdx = 0;
   nextTime = ctx.currentTime + 0.1;

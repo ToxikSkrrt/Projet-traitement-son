@@ -19,6 +19,26 @@ for (let s = 0; s < 16; s += 2) measures[0].grid[2][s] = true;
 for (let s = 0; s < 16; s += 2) measures[1].grid[2][s] = true;
 measures[0].repStart = true; measures[1].repEnd = 1;
 
+// Nettoie les reprises avant la lecture : supprime les |: isolés et ferme les :| orphelins
+function normalizeRepeats() {
+  let openStart = -1, used = false;
+  for (let i = 0; i < measures.length; i++) {
+    if (measures[i].repStart) {
+      if (openStart !== -1 && !used) measures[openStart].repStart = false;
+      openStart = i;
+      used = false;
+    }
+    if (measures[i].repEnd >= 1) {
+      if (openStart === -1) {
+        measures[i].repStart = true;
+        openStart = i;
+      }
+      used = true;
+    }
+  }
+  if (openStart !== -1 && !used) measures[openStart].repStart = false;
+}
+
 // Déroule les reprises : renvoie l'ordre de lecture des mesures
 function expand() {
   const o = [], passes = {}; let start = 0, i = 0, guard = 0;

@@ -61,12 +61,6 @@ def note_density_x_bpm(bpm: int, data):
     density_tot = np.mean(moyennes)
     return bpm*density_tot
 
-def nb_module(data):
-    nb_modul = 0
-    for i in range(len(data)):
-        if np.any(data[i]):
-            nb_modul += 1
-    return nb_modul
 
 # ---------- Versions globales : calcul mesure par mesure, puis maximum sur le morceau ----------
 
@@ -87,10 +81,14 @@ def global_note_density_x_bpm(bpm: int, measures: list):
 
 
 def global_nb_module(measures: list):
-    """Plus forte valeur de nb_module sur l'ensemble des mesures."""
+    """Plus forte valeur de nb_module (nombre d'instruments joués dans une mesure) sur l'ensemble des mesures."""
     return max(nb_module(m) for m in measures)
 
 
+def nb_module(data):
+    """Nombre de modules (instruments) joués dans une mesure : une note MIDI de batterie différente = un module
+    (grosse caisse 36, caisse claire 38, charley fermé 42, charley ouvert 46, crash 49...). data : (pas de temps, 128)."""
+    return int(np.count_nonzero(np.any(data, axis=0)))
 
 
 if __name__ == "__main__":

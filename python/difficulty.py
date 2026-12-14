@@ -59,12 +59,12 @@ def note_density_x_bpm(bpm: int, data):
     for i in range(len(data)):
         moyennes.append(np.mean(data[i]))
     density_tot = np.mean(moyennes)
-    return bpm/100*density_tot
+    return bpm*density_tot
 
 def nb_module(data):
     nb_modul = 0
     for i in range(len(data)):
-        if np.nonzero(data[i]):
+        if np.any(data[i]):
             nb_modul += 1
     return nb_modul
 

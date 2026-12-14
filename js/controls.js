@@ -3,7 +3,11 @@
 
 playBtn.onclick = () => { try { playing ? stop() : start(); } catch (e) { showError("Lecture : " + errText(e)); } };
 const bpmEl = document.getElementById("bpm"), bpmvEl = document.getElementById("bpmv");
-const syncBpm = v => { bpm = v; bpmvEl.textContent = v; };
+const syncBpm = v => {
+  bpm = v;
+  bpmvEl.textContent = v;
+  if (typeof updateComplexity === "function") updateComplexity();
+};
 bpmEl.oninput = e => syncBpm(+e.target.value);
 syncBpm(+bpmEl.value);
 document.getElementById("beats").onchange = e => {
@@ -52,8 +56,13 @@ document.getElementById("exportMidi").onclick = () => { midiStatus.textContent =
 document.getElementById("importMidi").onclick = () => midiFile.click();
 midiFile.onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
-  try { midiStatus.textContent = importMidi(new Uint8Array(await f.arrayBuffer())); }
-  catch (err) { midiStatus.textContent = "Import impossible : " + err.message; }
+  try {
+    midiStatus.style.color = "var(--muted)";
+    midiStatus.textContent = importMidi(new Uint8Array(await f.arrayBuffer()));
+  } catch (err) {
+    midiStatus.style.color = "#dc2626";
+    midiStatus.textContent = "Import impossible : " + err.message;
+  }
   e.target.value = "";
 };
 

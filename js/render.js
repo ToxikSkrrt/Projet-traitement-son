@@ -125,7 +125,7 @@ function draw() {
   LANES.forEach((l, i) => g.fillText(l.name, sx + 12, HEAD_H + i * ROW_H + ROW_H / 2));
   g.fillText("Rythme", sx + 12, TOP_H + 21);
   g.strokeStyle = line; g.beginPath(); g.moveTo(sx + LABEL_W - .5, 0); g.lineTo(sx + LABEL_W - .5, H); g.stroke();
-  if (typeof renderComplexity === "function") renderComplexity();
+  if (typeof updateComplexity === "function") updateComplexity();
 }
 function chip(x, label, on, acc, line, panel, w = 30) {
   g.fillStyle = on ? acc : panel; g.strokeStyle = on ? acc : line; g.lineWidth = 1;

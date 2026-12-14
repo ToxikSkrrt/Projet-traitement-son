@@ -125,7 +125,7 @@ p.hint {
 
 .complexity {
   display: grid;
-  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
   gap: 10px;
   margin-top: 12px;
 }
@@ -163,8 +163,5 @@ p.hint {
 @media (max-width: 720px) {
   .complexity {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .metric-total {
-    grid-column: 1 / -1;
   }
 }

@@ -2,7 +2,10 @@
 // Lecture/stop, BPM, signature, ajout/suppression de mesures, effacer.
 
 playBtn.onclick = () => { try { playing ? stop() : start(); } catch (e) { showError("Lecture : " + errText(e)); } };
-document.getElementById("bpm").oninput = e => { bpm = +e.target.value; document.getElementById("bpmv").textContent = bpm; };
+const bpmEl = document.getElementById("bpm"), bpmvEl = document.getElementById("bpmv");
+const syncBpm = v => { bpm = v; bpmvEl.textContent = v; };
+bpmEl.oninput = e => syncBpm(+e.target.value);
+syncBpm(+bpmEl.value);
 document.getElementById("beats").onchange = e => {
   if (playing) stop();
   beats = +e.target.value;
@@ -38,7 +41,10 @@ document.addEventListener("keydown", e => {
 });
 
 // Volume général (setVolume est défini dans audio.js) ; #volv affiche la valeur
-document.getElementById("vol").oninput = e => { setVolume(+e.target.value); document.getElementById("volv").textContent = e.target.value + "%"; };
+const volEl = document.getElementById("vol"), volvEl = document.getElementById("volv");
+const syncVolume = v => { setVolume(v); volvEl.textContent = v + "%"; };
+volEl.oninput = e => syncVolume(+e.target.value);
+syncVolume(+volEl.value); 
 
 // Export / import MIDI (midi.js)
 const midiStatus = document.getElementById("midiStatus"), midiFile = document.getElementById("midiFile");
@@ -52,5 +58,16 @@ midiFile.onchange = async e => {
 };
 
 // Zoom : largeur des pas (et donc taille des notes)
-const zoomEl = document.getElementById("zoom");
-zoomEl.oninput = () => { zoom = +zoomEl.value / 100; document.getElementById("zoomv").textContent = zoomEl.value + "%"; setCellWidth(); layout(); };
+const zoomEl = document.getElementById("zoom"), zoomvEl = document.getElementById("zoomv");
+const syncZoom = (v, redraw = true) => {
+  zoom = v / 100;
+  zoomvEl.textContent = v + "%";
+  setCellWidth();
+  if (redraw) layout();
+};
+zoomEl.oninput = () => syncZoom(+zoomEl.value, true);
+syncZoom(+zoomEl.value, false);
+
+document.getElementById("beats").value = String(beats);
+document.getElementById("unit").value = String(spb);
+nuance = +nuanceEl.value;

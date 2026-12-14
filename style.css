@@ -4,7 +4,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#16161a;--panel:#1f1f25;--ink:#ecebe6;--muted:#9a99a0;--line:#3c3c46;--accent:#ff8c42;--beat:#26262e;--note:#ecebe6;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1000px;margin:0 auto;padding:20px 16px}
+main{max-width:auto;margin:0 auto;padding:20px 16px}
 h1{font-size:20px;margin:0 0 14px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 button,select,input{font:inherit;color:var(--ink)}

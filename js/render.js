@@ -41,6 +41,14 @@ function draw() {
   measures.forEach((m, k) => {
     const x0 = LABEL_W + k * M;
     for (let s = 0; s < steps(); s += 2 * spb) { g.fillStyle = beat; g.fillRect(x0 + s * CELL_W, HEAD_H, Math.min(spb, steps() - s) * CELL_W, LANES.length * ROW_H); }
+    for (let s = 0; s < steps(); s++) {
+      if (isPlayable(m, s)) {
+        g.fillStyle = "rgba(220, 38, 38, 0.25)";
+        g.fillRect(x0 + s * CELL_W, HEAD_H, CELL_W, LANES.length * ROW_H); 
+        g.fillStyle = "#dc2626";
+        g.fillRect(x0 + s * CELL_W, HEAD_H, CELL_W, 3); 
+      }
+    }
     g.strokeStyle = line; g.lineWidth = 1;
     g.globalAlpha = .25; g.beginPath(); // pas les plus fins
     for (let s = 0; s <= steps(); s++) { if (s % spb === 0 || s % (spb / 4) === 0) continue; const x = x0 + s * CELL_W + .5; g.moveTo(x, HEAD_H); g.lineTo(x, H); }
@@ -89,6 +97,7 @@ function draw() {
   // tête de lecture
   while (queue.length && queue[0].time <= ctx.currentTime) cur = queue.shift();
   if (playing && cur) {
+    statusEl.style.color = "";                         // <-- AJOUT
     if (cur.count) { statusEl.textContent = "Décompte " + cur.count; }
     else {
       statusEl.textContent = "Mesure " + (cur.m + 1);
@@ -96,6 +105,14 @@ function draw() {
       g.fillStyle = acc; g.globalAlpha = .18; g.fillRect(px, HEAD_H, CELL_W, H - HEAD_H); g.globalAlpha = 1;
       if (px < wrap.scrollLeft + LABEL_W || px > wrap.scrollLeft + wrap.clientWidth - 60) wrap.scrollLeft = Math.max(0, px - LABEL_W - 20);
     }
+  } else if (!playing) {
+    let err = null;
+    for (const m of measures) {
+      for (let s = 0; s < steps(); s++) { err = isPlayable(m, s); if (err) break; } 
+      if (err) break;
+    }
+    statusEl.textContent = err ? "⚠ " + err : "Prêt";
+    statusEl.style.color = err ? "#dc2626" : "";
   }
   // colonne des noms (fixe à gauche)
   const sx = wrap.scrollLeft;

@@ -2,9 +2,12 @@
 // Instruments, mesures (grille de notes + reprises) et déroulé des reprises (expand). Aucune dépendance à l'audio ni à l'affichage : c'est ce que liront les exports MIDI / MusicXML.
 
 const LANES = [
-  { name: "Crash", kind: "crash" }, { name: "Hi-hat ouvert", kind: "ohat" },
-  { name: "Hi-hat fermé", kind: "chat" }, { name: "Tom", kind: "tom" },
-  { name: "Caisse claire", kind: "snare" }, { name: "Grosse caisse", kind: "kick" },
+  { name: "Crash", kind: "crash", limb: "arm" },
+  { name: "Hi-hat ouvert", kind: "ohat", limb: "arm" },
+  { name: "Hi-hat fermé", kind: "chat", limb: "both" },
+  { name: "Tom", kind: "tom", limb: "arm" },
+  { name: "Caisse claire", kind: "snare", limb: "arm" },
+  { name: "Grosse caisse", kind: "kick", limb: "foot" },
 ];
 let bpm = 110, beats = 4;
 let nuance = 2; // nuance utilisée pour poser une note : 1 = fantôme, 2 = normale, 3 = accent (0 = pas de note)
@@ -33,4 +36,19 @@ function expand() {
     i++;
   }
   return o.length ? o : [0];
+}
+
+// Vérifie qu'on ne joue pas avec plus de 2 bras ni plus de 2 pieds en même temps
+function isPlayable(m, s) {
+  let arms = 0, feet = 0, flex = 0;
+  LANES.forEach((l, i) => {
+    if (!m.grid[i][s]) return;
+    if (l.limb === "arm") arms++;
+    else if (l.limb === "foot") feet++;
+    else if (l.limb === "both") { arms++; feet++ };
+  });
+  if (arms > 2 && feet > 2) return "Injouable (> 2 bras et > 2 pieds)";
+  if (arms > 2) return "Injouable (> 2 bras)";
+  if (feet > 2) return "Injouable (> 2 pieds)";
+  return null;
 }

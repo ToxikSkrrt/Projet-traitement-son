@@ -4,8 +4,9 @@
 Usage :
     python evaluate_midi.py morceau.mid autre.mid dossier/        # fichiers et/ou dossiers
     python evaluate_midi.py dossier/ --grid 4 --csv resultats.csv
-    python evaluate_midi.py dossier/ --hist-dir histos/ --bins 8 --rank-csv classement.csv
+    python evaluate_midi.py dossier/ --csv resultats.csv --rank-csv classement.csv
     python evaluate_midi.py dossier/ --weights 2,1,1      # pondération du classement (voir RANK_KEYS)
+    python evaluate_midi.py dossier/ --lz global          # classement avec la complexité LZ brute du morceau (défaut : pour 100 pas)
 
 --grid : pas par temps pour découper le morceau (4 = double croche, 8 = triple, 16 = quadruple).
          Le pas de temps vaut alors 60 / (BPM x grid) seconde, donc l'analyse suit le tempo du fichier.
@@ -61,9 +62,10 @@ def evaluate(path: str, grid: int) -> dict:
     }
 
 
-# Descripteurs : tous ont un histogramme ; ceux de RANK_KEYS entrent dans le classement
-HIST_KEYS = ["lz_complexite", "lz_par_100_pas", "max_densite_x_bpm", "max_nb_module"]
-RANK_KEYS = ["lz_par_100_pas", "max_densite_x_bpm", "max_nb_module"]   # lz_par_100_pas : la complexité brute dépend de la durée
+# Descripteurs entrant dans le classement
+LZ_KEYS = {"100pas": "lz_par_100_pas", "global": "lz_complexite"}   # les deux colonnes sont toujours écrites dans les CSV
+# lz_complexite : brute sur tout le morceau (croît avec la durée, favorise les morceaux longs) ; lz_par_100_pas : normalisée par la durée
+RANK_KEYS = [LZ_KEYS["100pas"], "max_densite_x_bpm", "max_nb_module"]   # le 1er élément est remplacé selon --lz
 
 
 def rank_files(rows, weights):
@@ -83,20 +85,6 @@ def rank_files(rows, weights):
     return out
 
 
-def write_histograms(rows, folder, bins):
-    """Un CSV par descripteur : intervalle, effectif et liste des fichiers de l'intervalle."""
-    Path(folder).mkdir(parents=True, exist_ok=True)
-    for k in HIST_KEYS:
-        vals = np.array([r[k] for r in rows], dtype=float)
-        counts, edges = np.histogram(vals, bins=bins)
-        with open(Path(folder) / f"hist_{k}.csv", "w", newline="", encoding="utf-8") as fh:
-            wr = csv.writer(fh); wr.writerow(["bin_min", "bin_max", "effectif", "fichiers"])
-            for i, c in enumerate(counts):
-                last = i == len(counts) - 1                      # dernier intervalle : borne haute incluse
-                inside = [r["fichier"] for r, v in zip(rows, vals) if edges[i] <= v and (v <= edges[i + 1] if last else v < edges[i + 1])]
-                wr.writerow([round(edges[i], 4), round(edges[i + 1], 4), int(c), ";".join(inside)])
-
-
 def collect(paths):
     for p in map(Path, paths):
         if p.is_dir():
@@ -110,11 +98,11 @@ def main():
     ap.add_argument("paths", nargs="+", help="fichiers .mid / .midi ou dossiers")
     ap.add_argument("--grid", type=int, default=4, help="pas par temps (défaut 4)")
     ap.add_argument("--csv", help="écrit aussi les résultats dans ce fichier CSV")
-    ap.add_argument("--hist-dir", help="dossier où écrire un histogramme CSV par descripteur")
-    ap.add_argument("--bins", type=int, default=10, help="nombre d'intervalles des histogrammes (défaut 10)")
     ap.add_argument("--detail", action="store_true", help="affiche, pour chaque fichier, les valeurs mesure par mesure")
     ap.add_argument("--rank-csv", help="écrit le classement dans ce fichier CSV")
-    ap.add_argument("--weights", default="2,1,1", help=f"poids du classement pour {','.join(RANK_KEYS)} (défaut 2,1,1)")
+    ap.add_argument("--lz", choices=list(LZ_KEYS), default="100pas",
+                    help="complexité LZ utilisée dans le classement : 100pas (défaut, normalisée par la durée) ou global (brute sur tout le morceau)")
+    ap.add_argument("--weights", default="1,1,1", help="poids du classement : LZ choisie, max_densite_x_bpm, max_nb_module (défaut 1,1,1)")
     a = ap.parse_args()
 
     rows = []
@@ -146,6 +134,7 @@ def main():
     if a.csv:
         print(); save(a.csv, rows, cols)
 
+    RANK_KEYS[0] = LZ_KEYS[a.lz]
     try:
         weights = [float(x) for x in a.weights.split(",")]
         assert len(weights) == len(RANK_KEYS) and sum(weights) > 0
@@ -159,9 +148,6 @@ def main():
         print("(moins de 5 fichiers : le classement est peu significatif)")
     if a.rank_csv:
         save(a.rank_csv, ranked, rcols)
-    if a.hist_dir:
-        write_histograms(rows, a.hist_dir, a.bins)
-        print(f"Histogrammes écrits dans {a.hist_dir}/ : " + ", ".join(f"hist_{k}.csv" for k in HIST_KEYS))
 
 
 if __name__ == "__main__":

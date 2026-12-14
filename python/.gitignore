@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+*.pyc
+
+# Résultats générés par evaluate_midi.py et plot_histograms.py
+*.csv
+*.png

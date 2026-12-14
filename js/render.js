@@ -44,9 +44,9 @@ function draw() {
     for (let s = 0; s < steps(); s++) {
       if (isPlayable(m, s)) {
         g.fillStyle = "rgba(220, 38, 38, 0.25)";
-        g.fillRect(x0 + s * CELL_W, HEAD_H, CELL_W, LANES.length * ROW_H); 
+        g.fillRect(x0 + s * CELL_W, HEAD_H, CELL_W, LANES.length * ROW_H);
         g.fillStyle = "#dc2626";
-        g.fillRect(x0 + s * CELL_W, HEAD_H, CELL_W, 3); 
+        g.fillRect(x0 + s * CELL_W, HEAD_H, CELL_W, 3);
       }
     }
     g.strokeStyle = line; g.lineWidth = 1;
@@ -88,16 +88,18 @@ function draw() {
     if (x1 < view - 60 || x0 > view + w + 60) return;              // mesure hors écran : on ne la dessine pas
     g.fillStyle = ink;
     if (m.repStart) barline(x0, "start"); else g.fillRect(x0, HEAD_H, 1.5, H - HEAD_H);
-    if (m.repEnd > 1) barline(x1, "end"); else if (k === measures.length - 1) { g.fillRect(x1 - 4, HEAD_H, 1, H - HEAD_H); g.fillRect(x1 - 2, HEAD_H, 3, H - HEAD_H); } else g.fillRect(x1 - 1, HEAD_H, 1.5, H - HEAD_H);
+    if (m.repEnd >= 1) barline(x1, "end"); else if (k === measures.length - 1) { g.fillRect(x1 - 4, HEAD_H, 1, H - HEAD_H); g.fillRect(x1 - 2, HEAD_H, 3, H - HEAD_H); } else g.fillRect(x1 - 1, HEAD_H, 1.5, H - HEAD_H);
     g.fillStyle = muted; g.textAlign = "center"; g.fillText(String(k + 1), x0 + M / 2, TOP_H / 2);
     chip(x0 + 6, "|:", m.repStart, acc, line, panel); // reprise de début
-    chip(x1 - 6 - 46, m.repEnd > 1 ? ":| ×" + m.repEnd : ":|", m.repEnd > 1, acc, line, panel, 46);
+    const lbl = m.repEnd >= 1 ? ":| ×" + m.repEnd : ":|";
+    const cw = Math.max(46, lbl.length * 7 + 12);
+    chip(x1 - 6 - cw, lbl, m.repEnd >= 1, acc, line, panel, cw);
     rhythm(x0, acc, ink, muted, m);
   });
   // tête de lecture
   while (queue.length && queue[0].time <= ctx.currentTime) cur = queue.shift();
   if (playing && cur) {
-    statusEl.style.color = "";                         // <-- AJOUT
+    statusEl.style.color = "";
     if (cur.count) { statusEl.textContent = "Décompte " + cur.count; }
     else {
       statusEl.textContent = "Mesure " + (cur.m + 1);
@@ -108,7 +110,7 @@ function draw() {
   } else if (!playing) {
     let err = null;
     for (const m of measures) {
-      for (let s = 0; s < steps(); s++) { err = isPlayable(m, s); if (err) break; } 
+      for (let s = 0; s < steps(); s++) { err = isPlayable(m, s); if (err) break; }
       if (err) break;
     }
     statusEl.textContent = err ? "⚠ " + err : "Prêt";
@@ -128,7 +130,6 @@ function chip(x, label, on, acc, line, panel, w = 30) {
   g.fillStyle = on ? "#fff" : css("--muted"); g.textAlign = "center"; g.font = "bold 12px system-ui, sans-serif"; g.fillText(label, x + w / 2, 17);
 }
 (function loop() { try { if (playing) draw(); } catch (e) { showError("Affichage : " + e.message); stop(); } requestAnimationFrame(loop); })();
-
 
 // recalcule la mise en page si la largeur disponible change (chargement tardif du CSS, rotation, redimensionnement)
 new ResizeObserver(() => requestAnimationFrame(() => { if (wrap.clientWidth !== lastVw) layout(); })).observe(wrap);

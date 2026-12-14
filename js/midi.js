@@ -34,6 +34,7 @@ function buildMidi() {
   const durationTicks = Math.max(1, Math.round(Math.min(ppq / 4, stepTicks)));
   let base = 0;
 
+  if (typeof normalizeRepeats === "function") { normalizeRepeats(); draw(); }
   for (const mi of expand()) { // ordre de lecture : reprises déroulées
     const m = measures[mi];
     if (m) {

@@ -37,8 +37,8 @@
     </div>
     <div class="bar">
       <button id="addM">+ Mesure</button>
-      <button id="dupM">Dupliquer</button>
       <button id="delM">− Mesure</button>
+      <button id="dupM">Dupliquer</button>
       <button id="clear">Effacer</button>
       <button id="exportMidi">Exporter MIDI</button>
       <button id="importMidi">Importer MIDI</button>
@@ -46,6 +46,28 @@
       <span id="midiStatus" style="color:var(--muted);font-size:13px"></span>
     </div>
     <div class="wrap" id="wrap"><canvas id="roll"></canvas></div>
+    <section class="complexity" id="complexity" aria-label="Descripteurs de difficulté">
+      <div class="metric">
+        <span class="metric-label" id="desc1Label">Descripteur 4</span>
+        <strong class="metric-val" id="desc1Val">—</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label" id="desc2Label">Descripteur 4</span>
+        <strong class="metric-val" id="desc2Val">—</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label" id="desc3Label">Descripteur 4</span>
+        <strong class="metric-val" id="desc3Val">—</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label" id="desc4Label">Descripteur 4</span>
+        <strong class="metric-val" id="desc4Val">—</strong>
+      </div>
+      <div class="metric metric-total">
+        <span class="metric-label">Total</span>
+        <strong class="metric-val" id="descTotalVal">—</strong>
+      </div>
+    </section>
   </main>
   <script src="js/errors.js"></script>
   <!-- smplr (échantillons du kit LM-2) : chargé en module depuis unpkg, version figée. Sans réseau, le synthé prend le relais. -->

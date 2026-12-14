@@ -3,7 +3,8 @@
 
 const canvas = document.getElementById("roll"), g = canvas.getContext("2d"), wrap = document.getElementById("wrap");
 const playBtn = document.getElementById("play"), statusEl = document.getElementById("status"), countEl = document.getElementById("count");
-const LABEL_W = 116, TOP_H = 34, HEAD_H = 76, ROW_H = 40;
+const LABEL_W = 116, TOP_H = 34, HEAD_H = 76;
+let ROW_H = 40
 let zoom = 1;   // zoom manuel (curseur Zoom)
 let CELL_W = 26; // largeur d'un pas en px : constante, donc la taille des notes ne dépend pas de l'unité ; la mesure s'allonge quand l'unité baisse
 const setCellWidth = () => { CELL_W = 26 * zoom; };
@@ -16,6 +17,7 @@ canvas.style.position = "sticky"; canvas.style.left = "0";        // le canevas 
 let lastVw = 0;
 function layout() {
   dpr = window.devicePixelRatio || 1;
+  ROW_H = Math.max(48, Math.min(72, Math.floor((window.innerHeight - 310) / LANES.length)));
   const vw = wrap.clientWidth || wrap.parentElement.clientWidth || 800, h = H_total(); lastVw = wrap.clientWidth;
   canvas.width = vw * dpr; canvas.height = h * dpr;
   canvas.style.width = vw + "px"; canvas.style.height = h + "px";
@@ -123,6 +125,7 @@ function draw() {
   LANES.forEach((l, i) => g.fillText(l.name, sx + 12, HEAD_H + i * ROW_H + ROW_H / 2));
   g.fillText("Rythme", sx + 12, TOP_H + 21);
   g.strokeStyle = line; g.beginPath(); g.moveTo(sx + LABEL_W - .5, 0); g.lineTo(sx + LABEL_W - .5, H); g.stroke();
+  if (typeof renderComplexity === "function") renderComplexity();
 }
 function chip(x, label, on, acc, line, panel, w = 30) {
   g.fillStyle = on ? acc : panel; g.strokeStyle = on ? acc : line; g.lineWidth = 1;

@@ -1,18 +1,170 @@
-:root{--bg:#f7f6f2;--panel:#fffdf8;--ink:#1d1d1b;--muted:#6b6a64;--line:#cfccc2;--accent:#d9480f;--beat:#f1efe7;--note:#1d1d1b;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16161a;--panel:#1f1f25;--ink:#ecebe6;--muted:#9a99a0;--line:#3c3c46;--accent:#ff8c42;--beat:#26262e;--note:#ecebe6;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16161a;--panel:#1f1f25;--ink:#ecebe6;--muted:#9a99a0;--line:#3c3c46;--accent:#ff8c42;--beat:#26262e;--note:#ecebe6;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:auto;margin:0 auto;padding:20px 16px}
-h1{font-size:20px;margin:0 0 14px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-button,select,input{font:inherit;color:var(--ink)}
-button,select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-label{display:flex;align-items:center;gap:6px;color:var(--muted)}
-input[type=range]{accent-color:var(--accent)}input[type=checkbox]{accent-color:var(--accent)}
-#status{min-width:110px;font-weight:700;font-size:18px;color:var(--accent);font-variant-numeric:tabular-nums}
-.wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
-canvas{display:block;touch-action:pan-x pinch-zoom;cursor:crosshair}
-p.hint{color:var(--muted);font-size:13px;margin-top:10px}
+:root {
+  --bg:#f7f6f2;
+  --panel:#fffdf8;
+  --ink:#1d1d1b;
+  --muted:#6b6a64;
+  --line:#cfccc2;
+  --accent:#d9480f;
+  --beat:#f1efe7;
+  --note:#1d1d1b;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#16161a;--panel:#1f1f25;
+    --ink:#ecebe6;--muted:#9a99a0;
+    --line:#3c3c46;--accent:#ff8c42;
+    --beat:#26262e;--note:#ecebe6;
+    color-scheme:dark
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:#16161a;
+  --panel:#1f1f25;
+  --ink:#ecebe6;
+  --muted:#9a99a0;
+  --line:#3c3c46;
+  --accent:#ff8c42;
+  --beat:#26262e;
+  --note:#ecebe6;
+  color-scheme:dark
+}
+
+html {
+  scroll-padding-top:env(safe-area-inset-top,0px)
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif
+}
+
+main {
+  max-width:auto;
+  margin:0 auto;
+  padding:20px 16px
+}
+
+h1 {
+  font-size:20px;
+  margin:0 0 14px
+}
+
+.bar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-bottom:12px
+}
+
+button,select,input {
+  font:inherit;
+  color:var(--ink)
+}
+
+button,select {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:7px 14px;
+  cursor:pointer
+}
+
+button.primary {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff
+}
+
+label {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:var(--muted)
+}
+
+input[type=range] {
+  accent-color:var(--accent)
+}
+
+input[type=checkbox] {
+  accent-color:var(--accent)
+}
+
+#status {
+  min-width:110px;
+  font-weight:700;
+  font-size:18px;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums
+}
+
+.wrap {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow-x:auto
+}
+
+canvas {
+  display:block;
+  touch-action:pan-x pinch-zoom;
+  cursor:crosshair
+}
+
+p.hint {
+  color:var(--muted);font-size:13px;margin-top:10px
+}
+
+.complexity {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.metric-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.metric-total {
+  border-color: var(--accent);
+}
+
+.metric-total .metric-val {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .complexity {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metric-total {
+    grid-column: 1 / -1;
+  }
+}

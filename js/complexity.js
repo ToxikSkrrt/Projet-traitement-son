@@ -18,3 +18,18 @@ function lempelziv(s) { // Utilisé pour estimer la répétitivité dans le morc
   }
   return phrases;
 }
+
+
+function renderComplexity(scores = {}) {
+  const fields = {
+    desc1Val: scores.lz,
+    desc2Val: scores.densityBpm,
+    desc3Val: scores.modules,
+    desc4Val: scores.desc4,
+    descTotalVal: scores.total,
+  };
+  for (const [id, value] of Object.entries(fields)) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value ?? "—";
+  }
+}

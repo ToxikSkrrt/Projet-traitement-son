@@ -22,9 +22,9 @@ function lempelziv(s) { // Utilisé pour estimer la répétitivité dans le morc
 
 function renderComplexity(scores = {}) {
   const fields = {
-    desc1Val: scores.lz,
-    desc2Val: scores.densityBpm,
-    desc3Val: scores.modules,
+    desc1Val: scores.desc1,
+    desc2Val: scores.desc2,
+    desc3Val: scores.desc3,
     desc4Val: scores.desc4,
     descTotalVal: scores.total,
   };

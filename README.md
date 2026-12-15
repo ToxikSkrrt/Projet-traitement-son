@@ -1,9 +1,5 @@
 # Projet-traitement-son
 
-## Description
-
-COMPLETE HERE
-
 ## Usage
 
 Pour lancer le logiciel, il suffit simplement d'ouvrir le fichier `index.html` avec votre navigateur.

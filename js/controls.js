@@ -44,7 +44,7 @@ document.addEventListener("keydown", e => {
   if (["1", "2", "3"].includes(e.key) && !/INPUT|SELECT/.test(document.activeElement.tagName)) { nuance = +e.key; nuanceEl.value = e.key; }
 });
 
-// Volume général (setVolume est défini dans audio.js) ; #volv affiche la valeur
+// Volume général (setVolume défini dans audio.js) ; #volv affiche la valeur
 const volEl = document.getElementById("vol"), volvEl = document.getElementById("volv");
 const syncVolume = v => { setVolume(v); volvEl.textContent = v + "%"; };
 volEl.oninput = e => syncVolume(+e.target.value);

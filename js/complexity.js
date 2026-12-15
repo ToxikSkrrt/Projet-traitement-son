@@ -1,14 +1,13 @@
 // complexity.js — calcul et affichage des descripteurs de difficulté
-// Port fidèle de python/difficulty.py et python/evaluate_midi.py.
 
 // Aligné sur evaluate_midi.py : --lz 100pas (défaut) et --weights 1,1,1
 const COMPLEXITY_CONFIG = {
   lzMode: "100pas", // "100pas" (lz_par_100_pas) ou "global" (lz_complexite)
   weights: { lz: 1, densityBpm: 1, modules: 1 },
   bounds: {
-    lz100: [0.5, 5.0],       // calibré sur le corpus Python (0.52 à 4.86)
-    lzGlobal: [20, 140],     // calibré sur le corpus Python (24 à 135)
-    densityBpm: [0.45, 0.9], // calibré sur le corpus Python (0.457 à 0.8594)
+    lz100: [0.5, 5.0],       // 
+    lzGlobal: [20, 140],     // basés sur le python
+    densityBpm: [0.45, 0.9], //
     modules: [1, 6],         // 6 pistes dans l'éditeur web
   },
 };
@@ -51,7 +50,7 @@ function lempelZivComplexity(seq) {
 // Équivalent de note_density_x_bpm(bpm, m) sur une matrice (pas, 128)
 function measureDensityXBpm(currentBpm, m) {
   const nSteps = steps();
-  const totalMidiCells = nSteps * 128; // aligné sur midi_to_vect (n_steps, 128) de difficulty.py
+  const totalMidiCells = nSteps * 128; // basé sur midi_to_vect (n_steps, 128) dans difficulty.py
   if (!totalMidiCells) return 0;
 
   let hits = 0;

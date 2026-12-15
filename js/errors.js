@@ -11,6 +11,6 @@ function showError(msg) {
   }
   if (!box.textContent.includes(msg)) box.textContent += (box.textContent ? "\n" : "Erreur : ") + msg;
 }
-// Sous file://, le navigateur masque le détail des erreurs (« Script error ») : main.js attrape donc aussi les erreurs d'affichage lui-même.
+// permet affichage des erreurs en local (bloquées par navigateur normalement)
 window.addEventListener("error", e => /^ResizeObserver loop/.test(e.message) || showError(`${e.message} (${(e.filename || "").split("/").pop()}:${e.lineno})`));
 window.addEventListener("unhandledrejection", e => showError(String(e.reason && e.reason.message || e.reason)));
